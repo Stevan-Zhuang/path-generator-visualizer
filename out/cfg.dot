@@ -1,0 +1,18 @@
+digraph CFG {
+  node [shape=box];
+
+    getY_start [label="Start", shape=box];
+    getY_end [label="End", shape=box];
+    getY_node_0 [label="int x = 0;", shape=box];
+    getY_start -> getY_node_0;
+    getY_if_2 [label="If y > 0", shape=diamond];
+    getY_node_4 [label="y = x + (1 - y);", shape=box];
+    getY_if_2 -> getY_node_4 [label="True"];
+    getY_node_0 -> getY_if_2;
+    getY_node_5 [label="return y;", shape=box];
+    getY_node_4 -> getY_node_5;
+    getY_if_2 -> getY_node_5;
+    getY_node_5 -> getY_end;
+  }
+
+}
